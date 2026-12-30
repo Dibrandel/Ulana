@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1"
+  >
+  <title>Для Уланы ❤️</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      color: white;
+      background:
+        radial-gradient(circle at 50% 35%, #ff7da8 0%, transparent 35%),
+        linear-gradient(145deg, #2a0b36, #710d48 55%, #ff4f81);
+    }
+
+    .scene {
+      position: relative;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .heart {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      margin-bottom: 48px;
+      background: #ff245f;
+      transform: rotate(45deg) scale(0);
+      border-radius: 18px;
+      box-shadow:
+        0 0 30px rgba(255, 36, 95, 0.9),
+        0 0 80px rgba(255, 100, 150, 0.65);
+      animation:
+        appear 1.4s cubic-bezier(.17, .89, .32, 1.4) forwards,
+        pulse 1.25s ease-in-out 1.4s infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: #ff245f;
+    }
+
+    .heart::before {
+      left: -65px;
+      top: 0;
+    }
+
+    .heart::after {
+      left: 0;
+      top: -65px;
+    }
+
+    .phrase {
+      min-height: 80px;
+      font-size: clamp(26px, 7vw, 48px);
+      font-weight: 700;
+      line-height: 1.25;
+      opacity: 0;
+      transform: translateY(18px);
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.35);
+      animation: textIn 0.7s ease 1s forwards;
+    }
+
+    .subtitle {
+      margin-top: 14px;
+      opacity: 0;
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: textIn 0.7s ease 1.4s forwards;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 255, 255, 0.75);
+      animation: fly linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes appear {
+      0% {
+        transform: rotate(45deg) scale(0);
+        opacity: 0;
+      }
+
+      70% {
+        transform: rotate(45deg) scale(1.15);
+        opacity: 1;
+      }
+
+      100% {
+        transform: rotate(45deg) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: rotate(45deg) scale(1);
+      }
+
+      50% {
+        transform: rotate(45deg) scale(1.08);
+      }
+    }
+
+    @keyframes textIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fly {
+      from {
+        opacity: 0;
+        transform: translateY(0) scale(0.6) rotate(0deg);
+      }
+
+      20% {
+        opacity: 0.85;
+      }
+
+      to {
+        opacity: 0;
+        transform: translateY(-115vh) scale(1.4) rotate(25deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="scene" id="scene">
+    <div class="heart"></div>
+    <div class="phrase" id="phrase">Люблю тебя, Улана ❤️</div>
+    <div class="subtitle">На всех языках мира</div>
+  </main>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    tg?.ready();
+    tg?.expand();
+
+    const phrases = [
+      "Люблю тебя, Улана ❤️",
+      "I love you, Ulana ❤️",
+      "Je t’aime, Ulana ❤️",
+      "Te amo, Ulana ❤️",
+      "Ti amo, Ulana ❤️",
+      "Ich liebe dich, Ulana ❤️",
+      "Eu te amo, Ulana ❤️",
+      "Seni seviyorum, Ulana ❤️",
+      "Kocham cię, Ulana ❤️",
+      "Я кохаю тебе, Улана ❤️",
+      "Σ’ αγα
